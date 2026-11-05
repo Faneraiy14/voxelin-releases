@@ -1,6 +1,22 @@
 # Voxelin — готові збірки
 
-Тут лежать лише готові релізи гри Voxelin (Linux) — без вихідного коду.
-Вихідний код: https://github.com/Faneraiy14/SviatoslavCraft
+Тут лежать лише готові релізи гри Voxelin (Windows і Linux, потрібна Java 21) — без вихідного коду.
 
-Останню версію завжди шукай на сторінці [Releases](../../releases).
+- Сторінка гри й усі версії: https://flhub.luchezarikcentr.com/voxelin
+- Остання версія одним посиланням: https://flhub.luchezarikcentr.com/voxelin/download (конкретна: `/voxelin/download/1.2.0`)
+- Список версій для програм (як version_manifest у Mojang): https://flhub.luchezarikcentr.com/voxelin/versions.json
+- Або сторінка [Releases](../../releases)
+
+## Сервер у Docker
+
+Тека [`docker/`](docker) — образ, який сам бере потрібну версію за списком і перевіряє sha256:
+
+```sh
+docker build -t voxelin-server https://github.com/Faneraiy14/voxelin-releases.git#main:docker
+docker run -dit --name voxelin -p 24555:24555 -v voxelin-data:/data voxelin-server --world Острів --survival
+docker logs voxelin      # код запрошення
+docker attach voxelin    # консоль (вийти, не зупиняючи: Ctrl+P, Ctrl+Q)
+docker stop voxelin      # світ зберігається
+```
+
+Конкретна версія: `--build-arg VERSION=1.2.0` (сервер є з 1.2.0). Пам'ять: `-e JAVA_OPTS=-Xmx4G`. Або `docker compose up -d` з [`docker/docker-compose.yml`](docker/docker-compose.yml).

@@ -1,0 +1,13 @@
+# docker compose up -d   (код запрошення: docker compose logs; консоль: docker attach <контейнер>)
+services:
+  voxelin:
+    build: https://github.com/Faneraiy14/voxelin-releases.git#main:docker
+    # конкретна версія: build: { context: https://github.com/Faneraiy14/voxelin-releases.git#main:docker, args: { VERSION: "1.2.0" } }
+    ports: ["24555:24555"]
+    volumes: ["./server-data:/data"]
+    environment:
+      JAVA_OPTS: "-Xmx2G"
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    # command: ["--world", "Острів", "--survival"]
