@@ -2,7 +2,7 @@
 services:
   voxelin:
     build: https://github.com/Faneraiy14/voxelin-releases.git#main:docker
-    # конкретна версія: build: { context: https://github.com/Faneraiy14/voxelin-releases.git#main:docker, args: { VERSION: "1.2.0" } }
+    # на хостингу фіксуй версію: build: { context: https://github.com/Faneraiy14/voxelin-releases.git#main:docker, args: { VERSION: "1.3.1" } }
     ports: ["24555:24555"]
     volumes: ["./server-data:/data"]
     environment:

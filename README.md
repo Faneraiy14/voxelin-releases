@@ -19,4 +19,8 @@ docker attach voxelin    # консоль (вийти, не зупиняючи: 
 docker stop voxelin      # світ зберігається
 ```
 
-Конкретна версія: `--build-arg VERSION=1.2.0` (сервер є з 1.2.0). Пам'ять: `-e JAVA_OPTS=-Xmx4G`. Або `docker compose up -d` з [`docker/docker-compose.yml`](docker/docker-compose.yml).
+**На хостингу фіксуй версію:** `--build-arg VERSION=1.3.1` (сервер є з 1.2.0). Без неї береться найновіша — зручно для першого запуску, але перезбірка тихо підніме сервер на нову версію.
+
+Сервер сам не оновлюється: з 1.3.1 він раз на 12 год (і командою `update`) пише в лог «Є оновлення» — чи зайдуть гравці з новою грою, чи підійдуть моди, що змінилось несумісно. Вимкнути: `update-check=false` у `server.properties`. Перед першим відкриттям світу новою версією копія світу кладеться в `/data/backups/`.
+
+ Пам'ять: `-e JAVA_OPTS=-Xmx4G`. Або `docker compose up -d` з [`docker/docker-compose.yml`](docker/docker-compose.yml).

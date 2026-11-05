@@ -2,7 +2,7 @@
 #   https://flhub.luchezarikcentr.com/voxelin/versions.json
 # Зібрати будь-де, без вихідного коду:
 #   docker build -t voxelin-server https://github.com/Faneraiy14/voxelin-releases.git#main:docker
-#   docker build --build-arg VERSION=1.2.0 -t voxelin-server:1.2.0 https://github.com/Faneraiy14/voxelin-releases.git#main:docker
+#   docker build --build-arg VERSION=1.3.1 -t voxelin-server:1.3.1   # на хостингу - завжди з версією https://github.com/Faneraiy14/voxelin-releases.git#main:docker
 # Запуск: docker run -dit --name voxelin -p 24555:24555 -v voxelin-data:/data voxelin-server [--world Острів --survival ...]
 # Код запрошення: docker logs voxelin · консоль: docker attach voxelin (вийти, не зупиняючи, - Ctrl+P Ctrl+Q) · docker stop voxelin - світ зберігається.
 FROM alpine:3.20 AS fetch
