@@ -2,6 +2,8 @@
 
 Тут лежать лише готові релізи гри Voxelin (Windows і Linux, потрібна Java 21) — без вихідного коду.
 
+Частина [Nyxilum](https://github.com/Faneraiy14/portfolio/blob/main/NYXILUM.uk.md) — мого особистого бренду програм.
+
 - Сторінка гри й усі версії: https://flhub.luchezarikcentr.com/voxelin
 - Остання версія одним посиланням: https://flhub.luchezarikcentr.com/voxelin/download (конкретна: `/voxelin/download/1.2.0`)
 - Список версій для програм (як version_manifest у Mojang): https://flhub.luchezarikcentr.com/voxelin/versions.json
